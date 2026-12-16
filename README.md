@@ -19,7 +19,7 @@ Hosting builds from the repository root with `pnpm run build` and serves `out/`.
 | Script               | Runs                                                                                                                                  |
 | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
 | `pnpm typecheck`     | `tsc --noEmit`                                                                                                                        |
-| `pnpm lint`          | `next lint` over `src` and `tests`, zero warnings allowed                                                                             |
+| `pnpm lint`          | `next lint` over `src`, `tests` and `functions`, zero warnings allowed                                                                |
 | `pnpm format`        | Prettier, write                                                                                                                       |
 | `pnpm format:check`  | Prettier, check only                                                                                                                  |
 | `pnpm test`          | every Vitest file                                                                                                                     |
@@ -33,6 +33,10 @@ Stages run cheapest first and stop at the first failure. Integration, mocked E2E
 Test files are named by stage: `*.unit.test.ts`, `*.integration.test.ts`, `*.mocked.e2e.test.ts`, `*.hermetic.e2e.test.ts`, `*.live.e2e.test.ts`, `*.smoke.test.ts`, all under `tests/`.
 
 CI (`.github/workflows/verify-merge.yml`) runs `pnpm verify:merge` on push and pull request.
+
+A pre-commit hook (Husky and lint-staged) runs ESLint with zero warnings on staged `ts`/`tsx` files under `src`, `tests` and `functions`, a Prettier check on staged files, and `pnpm typecheck`. It does not run tests.
+
+The inquiry function runs locally under Node 22 after a build: `corepack pnpm exec wrangler pages dev out --kv=INQUIRY_MARKS --compatibility-date=2024-01-08`.
 
 ## Styling rules enforced by lint
 
