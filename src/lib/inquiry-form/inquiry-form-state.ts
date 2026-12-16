@@ -11,6 +11,7 @@ import {
   type InquiryFieldErrors,
   type InquiryFieldsInput,
   type InquiryOriginCode,
+  isInquiryMessageOverLimit,
   type NormalisedInquiry,
   validateInquiry,
 } from './validate-inquiry';
@@ -36,7 +37,10 @@ export type InquiryFormFocusRequest = InquiryFormFocusTarget & { id: number };
 
 /** What the always-present polite live region should say; the component turns it into text. */
 export type InquiryFormAnnouncement =
-  { kind: 'platform-notice'; origin: InquiryPlatformOrigin } | { kind: 'counter'; count: number } | null;
+  | { kind: 'platform-notice'; origin: InquiryPlatformOrigin }
+  | { kind: 'counter'; count: number }
+  | { kind: 'message-over-limit'; count: number }
+  | null;
 
 export type InquiryFormSend = {
   id: number;
@@ -145,14 +149,38 @@ function counterAnnouncement(state: InquiryFormState, nextMessage: string): Inqu
   return state.announcement;
 }
 
+/** The over-limit error is said once, when it appears; further characters change only the visible text. */
+function messageAnnouncement(state: InquiryFormState, nextMessage: string): InquiryFormAnnouncement {
+  const wasOver: boolean = isInquiryMessageOverLimit(state.values.message);
+  const isOver: boolean = isInquiryMessageOverLimit(nextMessage);
+  if (!wasOver && isOver) return { kind: 'message-over-limit', count: countInquiryCharacters(nextMessage) };
+  if (!isOver && state.announcement?.kind === 'message-over-limit') return null;
+  return counterAnnouncement(state, nextMessage);
+}
+
+/** The over-limit message error stays while the text is too long, not only after a press. */
+function withMessageLimitError(fieldErrors: InquiryFieldErrors, message: string): InquiryFieldErrors {
+  return isInquiryMessageOverLimit(message) ? { ...fieldErrors, message: 'too-long' } : fieldErrors;
+}
+
 function editTextField(state: InquiryFormState, field: InquiryTextFieldName, value: string, now: number): InquiryFormState {
-  const announcement: InquiryFormAnnouncement = field === 'message' ? counterAnnouncement(state, value) : state.announcement;
+  const cleared: InquiryFieldErrors = withoutFieldError(state.fieldErrors, field);
+  if (field !== 'message') return { ...edited(state, now), values: { ...state.values, [field]: value }, fieldErrors: cleared };
   return {
     ...edited(state, now),
-    values: { ...state.values, [field]: value },
-    fieldErrors: withoutFieldError(state.fieldErrors, field),
-    announcement,
+    values: { ...state.values, message: value },
+    fieldErrors: withMessageLimitError(cleared, value),
+    announcement: messageAnnouncement(state, value),
   };
+}
+
+function mount(state: InquiryFormState, draft: InquiryFieldsInput | null): InquiryFormState {
+  if (state.mounted) return state;
+  const values: InquiryFieldsInput = draft ?? state.values;
+  const announcement: InquiryFormAnnouncement = isInquiryMessageOverLimit(values.message)
+    ? { kind: 'message-over-limit', count: countInquiryCharacters(values.message) }
+    : state.announcement;
+  return { ...state, mounted: true, values, fieldErrors: withMessageLimitError(state.fieldErrors, values.message), announcement };
 }
 
 function chooseOrigin(state: InquiryFormState, origin: InquiryOriginCode, now: number): InquiryFormState {
@@ -226,7 +254,7 @@ function finishSend(state: InquiryFormState, sendId: number, result: InquirySend
 export function inquiryFormReducer(state: InquiryFormState, action: InquiryFormAction): InquiryFormState {
   switch (action.type) {
     case 'mounted':
-      return state.mounted ? state : { ...state, mounted: true, values: action.draft ?? state.values };
+      return mount(state, action.draft);
     case 'text-field-edited':
       return canEdit(state) ? editTextField(state, action.field, action.value, action.now) : state;
     case 'origin-chosen':

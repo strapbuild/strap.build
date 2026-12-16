@@ -2,7 +2,7 @@
 
 import { FormMessage } from '@/components/form/form-message';
 import { PrimaryButton } from '@/components/primary-button';
-import { inquiryFormContent, inquiryMessageCounter, inquiryPlatformNotices } from '@/content/inquiry-form';
+import { inquiryFieldErrorMessages, inquiryFormContent, inquiryMessageCounter, inquiryPlatformNotices } from '@/content/inquiry-form';
 import { type InquiryFormAnnouncement, type InquiryFormPhase, inquirySendButtonLabelKey } from '@/lib/inquiry-form/inquiry-form-state';
 import { InquiryFormFields } from './inquiry-form-fields';
 import { InquirySent } from './inquiry-sent';
@@ -11,6 +11,7 @@ import { type InquiryFormController, useInquiryForm } from './use-inquiry-form';
 function announcementText(announcement: InquiryFormAnnouncement): string {
   if (announcement === null) return '';
   if (announcement.kind === 'platform-notice') return inquiryPlatformNotices[announcement.origin];
+  if (announcement.kind === 'message-over-limit') return inquiryFieldErrorMessages.message['too-long'](announcement.count);
   return inquiryMessageCounter(announcement.count);
 }
 
