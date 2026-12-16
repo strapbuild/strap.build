@@ -13,6 +13,8 @@ export type DrawnPhoneProps = {
   camera?: DrawnPhoneCamera;
   /** Tab bar at the bottom of the screen; left out when absent. */
   tabs?: readonly DrawnPhoneTab[];
+  /** Shows the example label in the status row; turn it off when the drawing around the phone already shows it. */
+  exampleLabel?: boolean;
   /** Placement and shadow classes for the phone body. */
   className?: string;
   /** The screen between the status row and the tab bar. */
@@ -30,14 +32,16 @@ const cameraClasses: Record<DrawnPhoneCamera, string> = {
 };
 
 /** A drawn phone: bezel, camera, status row with the example label at the left and drawn signal and battery, screen, optional tab bar. */
-export function DrawnPhone({ size, camera = 'island', tabs, className = '', children }: DrawnPhoneProps) {
+export function DrawnPhone({ size, camera = 'island', tabs, exampleLabel = true, className = '', children }: DrawnPhoneProps) {
   return (
     <div
       className={`relative flex shrink-0 flex-col overflow-hidden rounded-phone border-panel bg-ground text-drawn-base text-ink ${sizeClasses[size]} ${className}`.trim()}
     >
       <span className={`absolute left-1/2 z-10 -translate-x-1/2 rounded-full bg-panel ${cameraClasses[camera]}`} />
-      <div className={`flex h-10.5 shrink-0 items-center justify-between pt-1 ${size === 'full' ? 'px-5' : 'px-4'}`}>
-        <ExampleLabel />
+      <div
+        className={`flex h-10.5 shrink-0 items-center pt-1 ${exampleLabel ? 'justify-between' : 'justify-end'} ${size === 'full' ? 'px-5' : 'px-4'}`}
+      >
+        {exampleLabel ? <ExampleLabel /> : null}
         <span className="flex items-center gap-1 text-ink">
           <DrawnIcon name="signal" className="h-4 w-4" />
           <DrawnIcon name="battery" className="h-4 w-4" />

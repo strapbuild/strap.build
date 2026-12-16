@@ -1,5 +1,6 @@
 import { DrawnFrame } from '@/components/drawn/drawn-frame';
 import { DrawnWindow } from '@/components/drawn/drawn-window';
+import { DrawnButton } from './drawn-controls';
 
 const extraCostLabel = '예시 화면: 금액을 먼저 알리고 동의를 받는 추가 요청';
 const extraCostTitle = '기능 추가 요청';
@@ -44,22 +45,6 @@ function StepDot({ step }: { step: RequestStep }) {
   );
 }
 
-type DrawnButtonTone = 'outline' | 'filled';
-
-const drawnButtonClasses: Record<DrawnButtonTone, string> = {
-  outline: 'border border-rule bg-ground text-ink',
-  filled: 'bg-brand text-on-brand',
-};
-
-/** A drawn, non-interactive button. */
-function DrawnButton({ label, tone }: { label: string; tone: DrawnButtonTone }) {
-  return (
-    <span className={`flex h-9 flex-1 items-center justify-center rounded-sm text-drawn-sm font-semibold ${drawnButtonClasses[tone]}`}>
-      {label}
-    </span>
-  );
-}
-
 /** A drawn request for a feature outside the agreed list: the amount is told first, then work waits for agreement. */
 export function ExtraCostDrawing({ className }: { className?: string }) {
   return (
@@ -76,8 +61,8 @@ export function ExtraCostDrawing({ className }: { className?: string }) {
             ))}
           </ol>
           <div className="mt-5 flex gap-2">
-            <DrawnButton label={discussAgainButton} tone="outline" />
-            <DrawnButton label={agreeButton} tone="filled" />
+            <DrawnButton label={discussAgainButton} tone="outline" size="small" className="flex-1" />
+            <DrawnButton label={agreeButton} size="small" className="flex-1" />
           </div>
         </div>
       </DrawnWindow>

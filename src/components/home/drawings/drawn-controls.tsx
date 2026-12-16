@@ -91,18 +91,37 @@ export function DrawnRadio({ selected, className }: DrawnRadioProps) {
   );
 }
 
+export type DrawnButtonTone = 'filled' | 'outline';
+export type DrawnButtonSize = 'base' | 'small';
+
 export type DrawnButtonProps = {
   label: string;
+  /** `filled`: `brand` fill, `on-brand` label; `outline`: `rule` border on `ground`, `ink` label. */
+  tone?: DrawnButtonTone;
+  /** `base`: 44 px tall, `drawn-base` label; `small`: 36 px tall, `drawn-sm` label. */
+  size?: DrawnButtonSize;
   /** Width and placement, for example `w-full`. */
   className?: string;
 };
 
-/** A drawn primary button: `brand` fill, `on-brand` label, no icon. */
-export function DrawnButton({ label, className }: DrawnButtonProps) {
+const buttonToneClasses: Record<DrawnButtonTone, string> = {
+  filled: 'bg-brand text-on-brand',
+  outline: 'border border-rule bg-ground text-ink',
+};
+
+const buttonSizeClasses: Record<DrawnButtonSize, string> = {
+  base: 'h-11 text-drawn-base',
+  small: 'h-9 text-drawn-sm',
+};
+
+/** A drawn button with no icon. */
+export function DrawnButton({ label, tone = 'filled', size = 'base', className }: DrawnButtonProps) {
   return (
     <span
       className={classNames(
-        'flex h-11 items-center justify-center whitespace-nowrap rounded-sm bg-brand px-4 text-drawn-base font-semibold text-on-brand',
+        'flex items-center justify-center whitespace-nowrap rounded-sm px-4 font-semibold',
+        buttonSizeClasses[size],
+        buttonToneClasses[tone],
         className,
       )}
     >
