@@ -5,7 +5,10 @@ import { TextLink } from '@/components/text-link';
 import { inquiryFormContent } from '@/content/inquiry-form';
 import { InquiryForm } from './inquiry-form';
 
+const sectionId = 'inquiry-form';
 const headingId = 'inquiry-form-heading';
+/** With scripting off the form could never send, so it is not displayed at all. */
+const noScriptFormRule = `#${sectionId} form { display: none; }`;
 const privacyPolicyPath = '/privacy-policy';
 const headingFocusRingClassName: string =
   'focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-brand';
@@ -15,7 +18,7 @@ export function InquiryFormSection() {
   const { heading, introLines, noScript, privacyNotice } = inquiryFormContent;
   const [firstIntroLine, secondIntroLine] = introLines;
   return (
-    <Section id="inquiry-form" variant="ground-pale" spacing="inquiry-form" labelledBy={headingId}>
+    <Section id={sectionId} variant="ground-pale" spacing="inquiry-form" labelledBy={headingId}>
       <PageContainer className="grid gap-9 lg:grid-cols-inquiry lg:gap-x-18">
         <div>
           <SectionHeading id={headingId} tabIndex={-1} className={headingFocusRingClassName}>
@@ -26,6 +29,7 @@ export function InquiryFormSection() {
         </div>
         <div className="min-w-0 max-w-form">
           <noscript>
+            <style>{noScriptFormRule}</style>
             <p className="text-small text-ink">{noScript}</p>
           </noscript>
           <InquiryForm />

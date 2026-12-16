@@ -51,7 +51,7 @@ export type InquiryFormSend = {
 };
 
 export type InquiryFormState = {
-  /** False until the browser has run the form's script; nothing but the live region renders before. */
+  /** False until the browser has run the form's script; before that the form renders disabled. */
   mounted: boolean;
   phase: InquiryFormPhase;
   values: InquiryFieldsInput;
@@ -106,6 +106,11 @@ export function isPlatformOrigin(origin: InquiryOriginCode): origin is InquiryPl
 
 export function isInquiryMessageCounterShown(message: string): boolean {
   return countInquiryCharacters(message) > INQUIRY_MESSAGE_COUNTER_THRESHOLD;
+}
+
+/** The fields are locked before the script has mounted the form and while a send is in flight. */
+export function isInquiryFieldsetDisabled(state: InquiryFormState): boolean {
+  return !state.mounted || state.phase === 'sending';
 }
 
 export type InquirySendButtonLabelKey = 'send' | 'sending' | 'retry';
