@@ -57,7 +57,7 @@ export function ClientLogoCell({ nameKo, logo }: ClientLogoCellProps) {
           className={`h-auto max-h-8 w-auto max-w-full object-contain ${logoHeightFromMd[logo.maxHeightStep]}`}
         />
       ) : (
-        <span className="text-title-phone font-medium text-ink md:text-title">{nameKo}</span>
+        <span className="text-title-phone font-medium text-ink md:text-title md:font-medium">{nameKo}</span>
       )}
     </li>
   );
