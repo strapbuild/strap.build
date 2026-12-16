@@ -4,6 +4,7 @@ import { DrawnNote } from '@/components/drawn/drawn-note';
 import { DrawnPhone } from '@/components/drawn/drawn-phone';
 import { DrawnRoomPicture } from '@/components/drawn/drawn-room-picture';
 import { DrawnWindow } from '@/components/drawn/drawn-window';
+import { DrawnButton } from './drawn-controls';
 
 type WeekTab = {
   label: string;
@@ -61,9 +62,7 @@ function BookingScreen() {
           </li>
         ))}
       </ul>
-      <span className="mt-4 flex h-9 items-center self-start rounded-sm bg-brand px-4 text-drawn-sm font-semibold text-on-brand">
-        {requestButtonLabel}
-      </span>
+      <DrawnButton label={requestButtonLabel} size="small" className="mt-4 self-start" />
     </div>
   );
 }

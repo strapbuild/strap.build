@@ -1,6 +1,7 @@
 import { DrawnFrame } from '@/components/drawn/drawn-frame';
 import { DrawnLineChart, type DrawnLineChartSeries } from '@/components/drawn/drawn-line-chart';
 import { DrawnWindow } from '@/components/drawn/drawn-window';
+import { DrawnToggle } from './drawn-controls';
 
 const dashboardTexts = {
   ariaLabel: '예시 화면: 주문 추이 대시보드와 자동 실행 설정',
@@ -39,15 +40,6 @@ function DashboardSegment({ options, current }: DashboardSegmentProps) {
   );
 }
 
-/** A drawn switch in its on position. */
-function DashboardToggle() {
-  return (
-    <span className="relative block h-5 w-9 shrink-0 rounded-full bg-brand">
-      <span className="absolute right-0.5 top-0.5 h-4 w-4 rounded-full bg-ground" />
-    </span>
-  );
-}
-
 /** Drawn dashboard: this week's orders as a line chart and one automation switched on. Fills its container at every width. */
 export function DashboardWindow() {
   return (
@@ -64,7 +56,7 @@ export function DashboardWindow() {
               <p className="font-semibold">{dashboardTexts.automationTitle}</p>
               <p className="text-drawn-sm text-muted">{dashboardTexts.automationSchedule}</p>
             </div>
-            <DashboardToggle />
+            <DrawnToggle on />
           </div>
         </div>
       </DrawnWindow>
