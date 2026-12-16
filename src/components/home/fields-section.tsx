@@ -54,7 +54,7 @@ function WorkListBlock({ workList, closingLine }: { workList: WorkListText; clos
         <h3 id={workListHeadingId} className="text-title-phone text-ink md:text-title">
           {workList.heading}
         </h3>
-        <WorkList labelledBy={workListHeadingId} items={workList.items} className="mt-7 md:mt-9" />
+        <WorkList labelledBy={workListHeadingId} entries={workList.items} className="mt-7 md:mt-9" />
         <p className="mt-11 text-statement-phone text-ink md:mt-16 md:text-statement">{closingLine}</p>
       </PageContainer>
     </Section>
