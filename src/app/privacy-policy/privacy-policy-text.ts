@@ -1,5 +1,5 @@
 /** The ISO day the policy takes effect. Reset it on the release day; it is the only place the date is set. */
-export const EFFECTIVE_DATE = '2026-12-16';
+export const EFFECTIVE_DATE = '2026-12-17';
 
 export const privacyPolicyPageTitle = '개인정보 처리방침 | 스트랩빌드';
 export const privacyPolicyPageDescription =
@@ -118,10 +118,7 @@ export const privacyPolicySource: PolicySource = {
         },
         ...otherMailSenderProcessors,
       ],
-      closingLines: [
-        '각 업체와 개인정보 보호 조건을 정한 계약을 맺고 있습니다.',
-        '국외 이전을 원하지 않으시면 문의를 보내지 않으실 수 있습니다. 이 경우 문의 접수와 답변은 이루어지지 않습니다.',
-      ],
+      closingLines: ['국외 이전을 원하지 않으시면 문의를 보내지 않으실 수 있습니다. 이 경우 문의 접수와 답변은 이루어지지 않습니다.'],
     },
     {
       heading: '7. 이용자의 권리와 행사 방법',
