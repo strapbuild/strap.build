@@ -16,6 +16,7 @@ const sectionSpacing = {
   'inquiry-form': 'py-24 md:py-36',
   footer: 'pt-16 pb-30 md:pt-22',
   'privacy-policy': 'pt-7 pb-30 md:pt-14',
+  'not-found': 'pt-18 pb-30 md:pt-30',
 } as const;
 
 export type SectionSpacing = keyof typeof sectionSpacing;
