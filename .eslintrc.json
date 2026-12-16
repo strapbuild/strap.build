@@ -1,3 +1,108 @@
 {
-  "extends": "next/core-web-vitals"
+  "extends": "next/core-web-vitals",
+  "ignorePatterns": ["out", ".next", "node_modules"],
+  "rules": {
+    "eqeqeq": ["error", "smart"],
+    "prefer-const": "error",
+    "no-console": [
+      "warn",
+      {
+        "allow": ["warn", "error"]
+      }
+    ],
+    "max-lines": [
+      "error",
+      {
+        "max": 300
+      }
+    ],
+    "react/jsx-key": "error",
+    "import/no-cycle": [
+      "error",
+      {
+        "maxDepth": 1
+      }
+    ],
+    "import/no-duplicates": [
+      "error",
+      {
+        "prefer-inline": true
+      }
+    ],
+    "import/no-self-import": "error",
+    "import/no-default-export": "error"
+  },
+  "overrides": [
+    {
+      "files": ["**/*.ts", "**/*.tsx"],
+      "plugins": ["@typescript-eslint"],
+      "parserOptions": {
+        "project": "./tsconfig.json"
+      },
+      "rules": {
+        "@typescript-eslint/no-floating-promises": "error",
+        "@typescript-eslint/no-explicit-any": "warn",
+        "@typescript-eslint/consistent-type-imports": [
+          "error",
+          {
+            "fixStyle": "inline-type-imports"
+          }
+        ],
+        "@typescript-eslint/no-unused-vars": [
+          "error",
+          {
+            "argsIgnorePattern": "^_",
+            "varsIgnorePattern": "^_",
+            "caughtErrorsIgnorePattern": "^_"
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/app/**/{page,layout,loading,error,not-found,template,default}.tsx", "*.config.ts"],
+      "rules": {
+        "import/no-default-export": "off"
+      }
+    },
+    {
+      "files": ["src/**/*.ts", "src/**/*.tsx"],
+      "rules": {
+        "no-restricted-syntax": [
+          "error",
+          {
+            "selector": ":matches(Literal[value=/#[0-9a-fA-F]{3,8}(?![\\w-])/], TemplateElement[value.raw=/#[0-9a-fA-F]{3,8}(?![\\w-])/])",
+            "message": "Raw hex colour: use a colour token from the theme."
+          },
+          {
+            "selector": ":matches(Literal[value=/\\b(rgba?|hsla?|oklch)\\(/], TemplateElement[value.raw=/\\b(rgba?|hsla?|oklch)\\(/])",
+            "message": "Raw colour function: use a colour token from the theme."
+          },
+          {
+            "selector": ":matches(Literal[value=/(^|[\\s:!])(-?[a-z][a-z0-9-]*-\\[[^\\]]+\\]|\\[[^\\]]+\\]:)/], TemplateElement[value.raw=/(^|[\\s:!])(-?[a-z][a-z0-9-]*-\\[[^\\]]+\\]|\\[[^\\]]+\\]:)/])",
+            "message": "Arbitrary bracketed Tailwind value: use a theme token."
+          },
+          {
+            "selector": ":matches(Literal[value=/(^|[\\s:!])text-field(?![\\w.-])/], TemplateElement[value.raw=/(^|[\\s:!])text-field(?![\\w.-])/])",
+            "message": "text-field is ambiguous: the theme has a font size and a colour both named field, and the class applies both."
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/components/drawn/*-picture-symbol.tsx"],
+      "rules": {
+        "no-restricted-syntax": [
+          "error",
+          {
+            "selector": ":matches(Literal[value=/(^|[\\s:!])(-?[a-z][a-z0-9-]*-\\[[^\\]]+\\]|\\[[^\\]]+\\]:)/], TemplateElement[value.raw=/(^|[\\s:!])(-?[a-z][a-z0-9-]*-\\[[^\\]]+\\]|\\[[^\\]]+\\]:)/])",
+            "message": "Arbitrary bracketed Tailwind value: use a theme token."
+          },
+          {
+            "selector": ":matches(Literal[value=/(^|[\\s:!])text-field(?![\\w.-])/], TemplateElement[value.raw=/(^|[\\s:!])text-field(?![\\w.-])/])",
+            "message": "text-field is ambiguous: the theme has a font size and a colour both named field, and the class applies both."
+          }
+        ]
+      }
+    }
+  ]
 }

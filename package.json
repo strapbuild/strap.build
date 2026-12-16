@@ -6,22 +6,38 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "typecheck": "tsc --noEmit",
+    "lint": "next lint --max-warnings 0 --dir src --dir tests",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:unit": "vitest run .unit.test.",
+    "test:integration": "vitest run .integration.test.",
+    "test:live": "vitest run .live.e2e.test.",
+    "verify:static": "corepack pnpm install --frozen-lockfile && pnpm typecheck && pnpm lint && pnpm format:check && echo \"verify:static passed: static checks only, NO TESTS RAN\"",
+    "verify:merge": "pnpm verify:static && pnpm test:unit",
+    "verify:full": "pnpm verify:merge && echo \"verify:full: integration, mocked E2E and hermetic E2E stages are not enabled (no test files)\"",
+    "verify:live": "pnpm test:live"
   },
   "dependencies": {
+    "next": "14.0.4",
     "react": "^18",
-    "react-dom": "^18",
-    "next": "14.0.4"
+    "react-dom": "^18"
   },
   "devDependencies": {
-    "typescript": "^5",
+    "@types/eslint": "^8",
     "@types/node": "^20",
     "@types/react": "^18",
     "@types/react-dom": "^18",
+    "@typescript-eslint/eslint-plugin": "6.17.0",
     "autoprefixer": "^10.0.1",
-    "postcss": "^8",
-    "tailwindcss": "^3.3.0",
     "eslint": "^8",
-    "eslint-config-next": "14.0.4"
-  }
+    "eslint-config-next": "14.0.4",
+    "postcss": "^8",
+    "prettier": "^3",
+    "tailwindcss": "^3.3.0",
+    "typescript": "^5",
+    "vitest": "^2.1.9"
+  },
+  "packageManager": "pnpm@8.15.9"
 }
