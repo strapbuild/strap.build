@@ -11,7 +11,7 @@ const sectionSpacing = {
   'quote-and-care': 'py-24 md:py-36',
   fields: 'pt-24 md:pt-36',
   'blue-band': 'py-18 md:py-24',
-  'closing-line': 'pt-12 pb-20 md:pt-16 md:pb-28',
+  'work-list': 'pt-18 pb-20 md:pt-24 md:pb-28',
   clients: 'py-22 md:py-32',
   'inquiry-form': 'py-24 md:py-36',
   footer: 'pt-16 pb-30 md:pt-22',
