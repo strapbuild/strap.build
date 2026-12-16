@@ -39,8 +39,8 @@ const photoSizes = (): string => {
   return `(min-width: ${desktopMinWidth}) ${desktopWidth}, min(calc(100vw - 2 * ${phoneGutter}), ${maxWidth})`;
 };
 
-/** The photo is left out entirely when its files are missing: no frame, no placeholder. */
-const photoFilesExist = (): boolean => servedPaths.every((path) => existsSync(join(process.cwd(), 'public', path)));
+/** True when every served copy of the photo is present; read when the page is built. */
+export const founderPhotoFilesExist = (): boolean => servedPaths.every((path) => existsSync(join(process.cwd(), 'public', path)));
 
 export type FounderPhotoProps = {
   alt: string;
@@ -48,9 +48,12 @@ export type FounderPhotoProps = {
   className?: string;
 };
 
-/** The founder's portrait, cropped only by CSS, loaded at once because it is on the first screen. */
+/**
+ * The founder's portrait, cropped only by CSS, loaded at once because it is on the first screen.
+ * Left out entirely when its files are missing: no frame, no placeholder.
+ */
 export function FounderPhoto({ alt, className }: FounderPhotoProps) {
-  if (!photoFilesExist()) {
+  if (!founderPhotoFilesExist()) {
     return null;
   }
   const sizes = photoSizes();

@@ -21,7 +21,7 @@ function OpeningText() {
       </h1>
       <div className="mt-5 grid max-w-xl gap-2.5 md:mt-7">
         {supports.map((support) => (
-          <p key={support} className="text-lead-phone text-ink-soft md:text-lead">
+          <p key={support} className="text-pretty text-lead-phone text-ink-soft md:text-lead">
             {support}
           </p>
         ))}
@@ -34,20 +34,15 @@ function OpeningText() {
 /**
  * The first screen: who we are, the main message, two supports, the button, and the captioned portrait.
  * From `lg` the text sits left and ends on the photo's bottom edge; the caption hangs below the photo.
+ * The column gap stays narrower until `xl`, so the first half of the headline keeps one line at the narrowest two-column width.
  */
 export function OpeningSection() {
   const { name, roleWord, roleLine } = founderContent;
   return (
     <Section id="opening" variant="ground" spacing="opening" labelledBy={headingId}>
-      <PageContainer className="grid gap-9 lg:grid-cols-opening-portrait lg:gap-x-10 lg:gap-y-0">
+      <PageContainer className="grid gap-9 lg:grid-cols-opening-portrait lg:gap-x-6 lg:gap-y-0 xl:gap-x-10">
         <OpeningText />
-        <OpeningPortrait
-          photoAlt={openingContent.photoAlt}
-          name={name}
-          roleWord={roleWord}
-          roleLine={roleLine}
-          className="lg:col-start-2 lg:row-span-2 lg:row-start-1"
-        />
+        <OpeningPortrait photoAlt={openingContent.photoAlt} name={name} roleWord={roleWord} roleLine={roleLine} />
       </PageContainer>
     </Section>
   );
