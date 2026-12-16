@@ -44,3 +44,9 @@ The inquiry function runs locally under Node 22 after a build: `corepack pnpm ex
 - The only exemption from the colour check is a file named `src/components/drawn/*-picture-symbol.tsx`, whose inline SVG keeps its own fills.
 - The theme has no default Tailwind colours or font sizes (`bg-white`, `text-gray-500` and `text-sm` produce nothing); only the theme keys exist. The field font size is `text-field-value` and the field border colour is `border-field`.
 - Named exports only (default exports only in Next route files and `*.config.ts`); every file under 300 lines.
+
+## Font
+
+Pretendard Variable comes from the `pretendard` npm package, pinned to an exact version. `src/app/globals.css` imports its dynamic-subset stylesheet, so the build bundles the `@font-face` rules and copies the `woff2` subset files to `out/_next/static/media/`; the site requests no font or font stylesheet from another host. Every face uses `font-display: swap`, and no font is preloaded, so text paints at once in the fallback stack of `fontFamily.sans` and switches when a subset arrives.
+
+Pretendard is © Kil Hyung-jin, licensed under the SIL Open Font License 1.1 (<https://openfontlicense.org>). Each shipped `woff2` file carries its copyright notice and licence in its own name table.
