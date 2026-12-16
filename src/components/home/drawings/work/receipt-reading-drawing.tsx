@@ -5,9 +5,9 @@ import { ExampleLabel } from '@/components/drawn/example-label';
 const receiptReadingTexts = {
   ariaLabel: '예시 화면: 영수증에서 읽어 입력한 값',
   fields: [
+    { name: '상호', value: '○○문구' },
     { name: '날짜', value: '○월 ○일' },
     { name: '금액', value: '○○,○○○원' },
-    { name: '상호', value: '○○문구' },
   ],
 } as const;
 
