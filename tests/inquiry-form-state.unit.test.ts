@@ -5,6 +5,7 @@ import {
   inquiryFormReducer,
   type InquiryFormState,
   inquirySendButtonLabelKey,
+  isInquiryFieldsetDisabled,
   isInquiryMessageCounterShown,
 } from '../src/lib/inquiry-form/inquiry-form-state';
 import { type InquiryFieldsInput } from '../src/lib/inquiry-form/validate-inquiry';
@@ -39,6 +40,14 @@ describe('inquiryFormReducer', () => {
     const initial: InquiryFormState = createInquiryFormState();
     expect(run(initial, { type: 'text-field-edited', field: 'name', value: '김', now: 1 })).toBe(initial);
     expect(run(initial, { type: 'send-pressed', freshMark: MARK_A })).toBe(initial);
+  });
+
+  it('locks the fields until the script has mounted the form and again while sending', () => {
+    expect(isInquiryFieldsetDisabled(createInquiryFormState())).toBe(true);
+    expect(isInquiryFieldsetDisabled(mounted())).toBe(false);
+    expect(isInquiryFieldsetDisabled(sending())).toBe(true);
+    const failed: InquiryFormState = run(sending(), { type: 'send-finished', sendId: 1, result: { kind: 'failed' } });
+    expect(isInquiryFieldsetDisabled(failed)).toBe(false);
   });
 
   it('restores a kept draft on mount', () => {
