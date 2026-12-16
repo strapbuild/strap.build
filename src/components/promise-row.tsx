@@ -26,7 +26,7 @@ export function PromiseRow({ number, title, text, children }: PromiseRowProps) {
   return (
     <li className="grid grid-cols-1 gap-9 border-t border-rule-strong py-11 md:py-14 lg:grid-cols-row-4-7 lg:gap-x-16">
       <div className="flex min-w-0">
-        <span className="w-9 shrink-0 text-title-phone font-medium tabular-nums text-muted md:text-title">{number}</span>
+        <span className="w-9 shrink-0 text-title-phone font-medium tabular-nums text-muted md:text-title md:font-medium">{number}</span>
         <div className="min-w-0 max-w-measure">
           <h3 className="text-title-phone text-ink md:text-title">{title}</h3>
           <p className="mt-3 text-body-phone text-ink-soft md:text-body">{text}</p>

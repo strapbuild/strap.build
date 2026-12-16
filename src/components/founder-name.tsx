@@ -12,7 +12,7 @@ export function FounderName({ name, role, className }: FounderNameProps) {
   return (
     <p className={classNames('flex flex-wrap items-baseline gap-3', className)}>
       <span className="text-heading-minor-phone text-ink md:text-heading-minor">{name}</span>
-      <span className="text-lead-phone font-medium text-muted md:text-lead">{role}</span>
+      <span className="text-lead-phone font-medium text-muted md:text-lead md:font-medium">{role}</span>
     </p>
   );
 }
