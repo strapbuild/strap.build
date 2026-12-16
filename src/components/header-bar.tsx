@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import { headerBarContent } from '@/content/header-bar';
 import { DESKTOP_MEDIA_QUERY, INQUIRY_FORM_HIDE_RATIO, hasScrolledAboveTopEdge, isBarShown } from '@/lib/header-bar/bar-visibility';
+import { scrollToTopEdge } from '@/lib/scroll/scroll-to-top-edge';
 import { PageContainer } from './page-container';
 import { PrimaryButton } from './primary-button';
 import { StrapbuildLogo } from './strapbuild-logo';
@@ -96,7 +97,7 @@ function goToInquiryForm(event: MouseEvent<HTMLAnchorElement>): void {
   }
   event.preventDefault();
   section.querySelector<HTMLElement>('h2')?.focus({ preventScroll: true });
-  section.scrollIntoView({ block: 'start' });
+  scrollToTopEdge(section);
 }
 
 export function HeaderBar() {

@@ -2,6 +2,7 @@
 
 import type { MouseEvent } from 'react';
 import { PrimaryButton } from '@/components/primary-button';
+import { scrollToTopEdge } from '@/lib/scroll/scroll-to-top-edge';
 
 export type OpeningButtonProps = {
   label: string;
@@ -25,7 +26,7 @@ export function OpeningButton({ label, targetId, className }: OpeningButtonProps
       return;
     }
     event.preventDefault();
-    section.scrollIntoView({ block: 'start' });
+    scrollToTopEdge(section);
     heading.focus({ preventScroll: true });
   };
 
