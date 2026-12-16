@@ -20,7 +20,6 @@ describe('no raw values in src', () => {
     const arbitraryTemplate = await lintMessages(pageFile, 'export const bad = (flag: boolean) => `p-4 ${flag ? "top-[3px]" : ""}`;\n');
     const hexColour = await lintMessages(pageFile, 'export const bad = <svg fill="#0D4ABC" />;\n');
     const colourFunction = await lintMessages(pageFile, 'export const bad = <p style={{ color: "rgb(1, 2, 3)" }} />;\n');
-    const ambiguousField = await lintMessages(pageFile, 'export const bad = <input className="text-field" />;\n');
     const anchor = await lintMessages(pageFile, 'export const ok = <a href="#inquiry-form" />;\n');
 
     expect(accepted).toEqual([]);
@@ -30,6 +29,5 @@ describe('no raw values in src', () => {
     expect(arbitraryTemplate).toEqual(['Arbitrary bracketed Tailwind value: use a theme token.']);
     expect(hexColour).toEqual(['Raw hex colour: use a colour token from the theme.']);
     expect(colourFunction).toEqual(['Raw colour function: use a colour token from the theme.']);
-    expect(ambiguousField).toHaveLength(1);
   });
 });

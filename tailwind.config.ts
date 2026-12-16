@@ -90,7 +90,7 @@ const config: Config = {
         body: type(17, '1.75', '0', '400'),
         'body-phone': type(16, '1.7', '0', '400'),
         label: type(17, '1.5', '0', '600'),
-        field: type(17, '1.5', '0', '400'),
+        'field-value': type(17, '1.5', '0', '400'),
         small: type(16, '1.65', '0', '400'),
         'drawn-xs': type(12, '1.4', '0', '400'),
         'drawn-sm': type(13, '1.45', '0', '400'),

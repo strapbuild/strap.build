@@ -80,10 +80,6 @@
           {
             "selector": ":matches(Literal[value=/(^|[\\s:!])(-?[a-z][a-z0-9-]*-\\[[^\\]]+\\]|\\[[^\\]]+\\]:)/], TemplateElement[value.raw=/(^|[\\s:!])(-?[a-z][a-z0-9-]*-\\[[^\\]]+\\]|\\[[^\\]]+\\]:)/])",
             "message": "Arbitrary bracketed Tailwind value: use a theme token."
-          },
-          {
-            "selector": ":matches(Literal[value=/(^|[\\s:!])text-field(?![\\w.-])/], TemplateElement[value.raw=/(^|[\\s:!])text-field(?![\\w.-])/])",
-            "message": "text-field is ambiguous: the theme has a font size and a colour both named field, and the class applies both."
           }
         ]
       }
@@ -96,10 +92,6 @@
           {
             "selector": ":matches(Literal[value=/(^|[\\s:!])(-?[a-z][a-z0-9-]*-\\[[^\\]]+\\]|\\[[^\\]]+\\]:)/], TemplateElement[value.raw=/(^|[\\s:!])(-?[a-z][a-z0-9-]*-\\[[^\\]]+\\]|\\[[^\\]]+\\]:)/])",
             "message": "Arbitrary bracketed Tailwind value: use a theme token."
-          },
-          {
-            "selector": ":matches(Literal[value=/(^|[\\s:!])text-field(?![\\w.-])/], TemplateElement[value.raw=/(^|[\\s:!])text-field(?![\\w.-])/])",
-            "message": "text-field is ambiguous: the theme has a font size and a colour both named field, and the class applies both."
           }
         ]
       }

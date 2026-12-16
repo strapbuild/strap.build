@@ -38,5 +38,5 @@ CI (`.github/workflows/verify-merge.yml`) runs `pnpm verify:merge` on push and p
 
 - Class names use theme tokens only: no bracketed arbitrary values (`w-[13px]`, `[&>svg]:w-4`) and no raw colours (hex, `rgb(`, `hsl(`, `oklch(`) in any string under `src/`. The check is an ESLint `no-restricted-syntax` rule in `.eslintrc.json`; `tests/no-raw-values-in-src.unit.test.ts` proves the rule rejects and accepts the right strings.
 - The only exemption from the colour check is a file named `src/components/drawn/*-picture-symbol.tsx`, whose inline SVG keeps its own fills.
-- `text-field` is rejected because the theme has a font size and a colour both named `field`.
+- The theme has no default Tailwind colours or font sizes (`bg-white`, `text-gray-500` and `text-sm` produce nothing); only the theme keys exist. The field font size is `text-field-value` and the field border colour is `border-field`.
 - Named exports only (default exports only in Next route files and `*.config.ts`); every file under 300 lines.
