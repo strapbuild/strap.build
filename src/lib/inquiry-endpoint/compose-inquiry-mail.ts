@@ -33,17 +33,28 @@ function originLabelOf(origin: InquiryOriginCode): string {
   return inquiryOriginOptions.find((option) => option.code === origin)?.label ?? inquiryFormContent.sent.emptyOrigin;
 }
 
+const PRINTABLE_ASCII_ONLY = /^[\u0021-\u007E]+$/;
+
+/** True when every character is printable ASCII (U+0021 to U+007E); the mail service refuses other characters in a reply address. */
+export function isPrintableAsciiOnly(address: string): boolean {
+  return PRINTABLE_ASCII_ONLY.test(address);
+}
+
 /** Platform origin wins over the contact kind, then a phone, then an email; none when no contact and no platform. */
 function answerLineOf(inquiry: NormalisedInquiry): string | undefined {
   if (inquiry.origin === 'wishket' || inquiry.origin === 'kmong') return inquiryMailContent.answerLines.platform[inquiry.origin];
   if (inquiry.contactKind === 'phone') return inquiryMailContent.answerLines.phone;
-  if (inquiry.contactKind === 'email') return inquiryMailContent.answerLines.email(inquiry.name);
+  if (inquiry.contactKind === 'email') {
+    return isPrintableAsciiOnly(inquiry.contact)
+      ? inquiryMailContent.answerLines.email(inquiry.name)
+      : inquiryMailContent.answerLines.emailNotReplyable;
+  }
   return undefined;
 }
 
 function replyToOf(inquiry: NormalisedInquiry): string | undefined {
   const isPlatform: boolean = inquiry.origin === 'wishket' || inquiry.origin === 'kmong';
-  return inquiry.contactKind === 'email' && !isPlatform ? inquiry.contact : undefined;
+  return inquiry.contactKind === 'email' && !isPlatform && isPrintableAsciiOnly(inquiry.contact) ? inquiry.contact : undefined;
 }
 
 export function composeInquiryMail(inquiry: NormalisedInquiry, receivedAtEpochMs: number): InquiryMail {

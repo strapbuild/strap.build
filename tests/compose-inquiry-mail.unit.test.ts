@@ -24,6 +24,8 @@ function firstLineOf(mail: InquiryMail): string | undefined {
 }
 
 const EMAIL_ANSWER_LINE = '이 메일에 답장하면 김민수 (가나다상사) 님의 이메일로 갑니다.';
+const NOT_REPLYABLE_ANSWER_LINE =
+  '이메일 주소에 영문이 아닌 글자가 있어 답장으로는 보낼 수 없습니다. 아래 연락처의 주소로 새 메일을 보내세요. 이 메일에는 답장하지 마세요.';
 const PHONE_ANSWER_LINE = '전화번호로 받았습니다. 문자나 전화로 연락해 주세요. 이 메일에는 답장하지 마세요.';
 const WISHKET_ANSWER_LINE = '위시켓에서 온 문의입니다. 답은 위시켓 안에서만 보내세요. 이 메일에는 답장하지 마세요.';
 const KMONG_ANSWER_LINE = '크몽에서 온 문의입니다. 답은 크몽 안에서만 보내세요. 이 메일에는 답장하지 마세요.';
@@ -91,6 +93,30 @@ describe('composeInquiryMail', () => {
       expect(firstLineOf(mail)).toBe(answerLine);
       expect(mail).not.toHaveProperty('reply_to');
     });
+  });
+
+  it.each([['문의시험@example.com'], ['kim@예시.com'], ['kim@example.한국']])(
+    'sends without a reply address and tells to write a new mail for the non-ascii address %s',
+    (contact) => {
+      const mail: InquiryMail = composeWith({ contact });
+      expect(firstLineOf(mail)).toBe(NOT_REPLYABLE_ANSWER_LINE);
+      expect(mail.text).toContain(`\n연락처: ${contact}\n`);
+      expect(mail.subject).toBe(`[문의 · 지인 소개] ${RECEIVED_AT_TEXT}`);
+      expect(mail).not.toHaveProperty('reply_to');
+    },
+  );
+
+  it('keeps the platform line and no reply address for a non-ascii address with a platform origin', () => {
+    const mail: InquiryMail = composeWith({ origin: 'wishket', contact: '문의시험@example.com' });
+    expect(firstLineOf(mail)).toBe(WISHKET_ANSWER_LINE);
+    expect(mail.text).toContain('\n연락처: 문의시험@example.com\n');
+    expect(mail).not.toHaveProperty('reply_to');
+  });
+
+  it('keeps the reply address and its answer line for an ascii address', () => {
+    const mail: InquiryMail = composeWith({ contact: 'first.last+tag@example.co.kr' });
+    expect(firstLineOf(mail)).toBe(EMAIL_ANSWER_LINE);
+    expect(mail.reply_to).toBe('first.last+tag@example.co.kr');
   });
 
   it('writes 적지 않음 for an empty contact', () => {
