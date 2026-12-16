@@ -34,3 +34,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local function settings
+.dev.vars
+
+# local function run state
+.wrangler
