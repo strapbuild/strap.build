@@ -100,7 +100,7 @@ function ClinicSlotRow({ slot }: { slot: ClinicSlot }) {
 export function ClinicTimetableWindow() {
   return (
     <DrawnFrame label={clinicTimetableTexts.ariaLabel} className="h-full">
-      <DrawnWindow title={clinicTimetableTexts.windowTitle} layout="phone" className="h-full">
+      <DrawnWindow title={clinicTimetableTexts.windowTitle} layout="phone" className="h-75">
         <ClinicTimetableBar />
         <ol className="divide-y divide-rule-soft">
           {clinicSlots.map((slot) => (
