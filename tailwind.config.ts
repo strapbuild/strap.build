@@ -153,6 +153,7 @@ const config: Config = {
       },
       gridTemplateColumns: {
         opening: 'minmax(0, 500px) minmax(0, 1fr)',
+        'opening-portrait': 'minmax(0, 1fr) auto',
         'row-4-7': '4fr 7fr',
         'row-4-8': '4fr 8fr',
         quote: '7fr 5fr',
