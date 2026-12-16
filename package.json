@@ -18,7 +18,12 @@
     "verify:static": "corepack pnpm install --frozen-lockfile && pnpm typecheck && pnpm lint && pnpm format:check && echo \"verify:static passed: static checks only, NO TESTS RAN\"",
     "verify:merge": "pnpm verify:static && pnpm test:unit",
     "verify:full": "pnpm verify:merge && echo \"verify:full: integration, mocked E2E and hermetic E2E stages are not enabled (no test files)\"",
-    "verify:live": "pnpm test:live"
+    "verify:live": "pnpm test:live",
+    "prepare": "husky"
+  },
+  "lint-staged": {
+    "{src,tests,functions}/**/*.{ts,tsx}": "eslint --max-warnings 0",
+    "*": "prettier --check --ignore-unknown"
   },
   "dependencies": {
     "next": "14.0.4",
@@ -34,6 +39,8 @@
     "autoprefixer": "^10.0.1",
     "eslint": "^8",
     "eslint-config-next": "14.0.4",
+    "husky": "^9",
+    "lint-staged": "^16.4.0",
     "postcss": "^8",
     "prettier": "^3",
     "sharp": "^0.35.6",
