@@ -37,7 +37,7 @@ function AmountBar({ width }: { width: string }) {
 export function QuoteSheetDrawing({ className }: { className?: string }) {
   return (
     <DrawnFrame label={quoteSheetLabel} className={className}>
-      <DrawnPaperSheet title={quoteSheetTitle} subtitle={quoteSheetSubtitle} fillCell>
+      <DrawnPaperSheet title={quoteSheetTitle} subtitle={quoteSheetSubtitle}>
         <table className="mt-1 w-full table-fixed border-collapse">
           <thead>
             <tr className="border-b border-rule-soft">
