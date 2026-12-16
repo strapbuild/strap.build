@@ -37,7 +37,7 @@ function PrivacyPolicyLines({ lines, className }: { lines: readonly PolicyLine[]
 function PrivacyPolicyProcessor({ processor, id }: { processor: PolicyProcessor; id: string }) {
   return (
     <section aria-labelledby={id} className="mt-7">
-      <h3 id={id} className="text-body-phone font-heading text-ink md:text-body">
+      <h3 id={id} className="text-body-phone font-heading text-ink md:text-body md:font-heading">
         {processor.name}
       </h3>
       <PrivacyPolicyProcessorTable rows={processor.rows} labelledBy={id} className="mt-3" />
