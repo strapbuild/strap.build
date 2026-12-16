@@ -11,6 +11,7 @@ import {
 } from '@/lib/inquiry-form/inquiry-form-state';
 import { browserSendInquiryDependencies, type InquirySendResult, sendInquiry } from '@/lib/inquiry-form/send-inquiry';
 import { isInquiryOriginCode } from '@/lib/inquiry-form/validate-inquiry';
+import { scrollToTopEdge } from '@/lib/scroll/scroll-to-top-edge';
 
 export type InquiryFieldControl = HTMLInputElement | HTMLTextAreaElement;
 
@@ -34,7 +35,7 @@ export type InquiryFormController = { state: InquiryFormState; refs: InquiryForm
 /** Focuses without the browser's own jump, then brings `scrollTarget` to the top edge below the bar offset. */
 function focusAndReveal(element: HTMLElement, scrollTarget: HTMLElement): void {
   element.focus({ preventScroll: true });
-  scrollTarget.scrollIntoView({ block: 'start' });
+  scrollToTopEdge(scrollTarget);
 }
 
 function performFocusRequest(request: InquiryFormFocusRequest, refs: InquiryFormRefs): void {

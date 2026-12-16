@@ -16,7 +16,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="ko" className="scroll-pt-20 motion-safe:scroll-smooth">
+    <html lang="ko" className="scroll-pt-20">
       <body className="bg-ground font-sans text-ink antialiased">{children}</body>
     </html>
   );
