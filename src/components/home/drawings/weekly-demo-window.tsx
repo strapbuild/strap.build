@@ -1,7 +1,7 @@
-import type { ReactNode } from 'react';
 import { DrawnFrame } from '@/components/drawn/drawn-frame';
 import { DrawnIcon } from '@/components/drawn/drawn-icon';
 import { DrawnNote } from '@/components/drawn/drawn-note';
+import { DrawnPhone } from '@/components/drawn/drawn-phone';
 import { DrawnRoomPicture } from '@/components/drawn/drawn-room-picture';
 import { DrawnWindow } from '@/components/drawn/drawn-window';
 
@@ -49,25 +49,6 @@ function WeekTabs() {
   );
 }
 
-/**
- * The small drawn phone, drawn here without its own example label:
- * the window around it already carries the drawing's one example label.
- */
-function DemoPhone({ children }: { children: ReactNode }) {
-  return (
-    <div className="relative flex h-100 w-60 shrink-0 flex-col overflow-hidden rounded-phone border-6 border-panel bg-ground">
-      <span className="absolute left-1/2 top-3 z-10 h-3 w-3 -translate-x-1/2 rounded-full bg-panel" />
-      <div className="flex h-10.5 shrink-0 items-center justify-end px-4 pt-1">
-        <span className="flex items-center gap-1 text-ink">
-          <DrawnIcon name="signal" className="h-4 w-4" />
-          <DrawnIcon name="battery" className="h-4 w-4" />
-        </span>
-      </div>
-      <div className="flex min-h-0 flex-1 flex-col">{children}</div>
-    </div>
-  );
-}
-
 function BookingScreen() {
   return (
     <div className="flex flex-col px-4 pt-2">
@@ -111,9 +92,9 @@ export function WeeklyDemoWindow() {
         <WeekTabs />
         <div className="flex flex-col md:flex-row">
           <div className="relative bg-drawn-tint px-4 py-5 md:flex-1 md:px-6 md:py-6">
-            <DemoPhone>
+            <DrawnPhone size="small" camera="dot" exampleLabel={false}>
               <BookingScreen />
-            </DemoPhone>
+            </DrawnPhone>
             <DrawnNote
               variant="pinned"
               pinSide="left"

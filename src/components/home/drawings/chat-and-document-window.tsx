@@ -1,5 +1,6 @@
 import { DrawnFrame } from '@/components/drawn/drawn-frame';
 import { DrawnIcon } from '@/components/drawn/drawn-icon';
+import { DrawnPaperSheet } from '@/components/drawn/drawn-paper-sheet';
 import { DrawnWindow } from '@/components/drawn/drawn-window';
 
 const chatAndDocumentTexts = {
@@ -78,14 +79,10 @@ function ChatConversation() {
   );
 }
 
-/**
- * The certificate drawn as a paper sheet inside the window. Built here rather than with the shared paper sheet,
- * which prints its own example label: the window already carries the drawing's single label.
- */
+/** The certificate drawn as a paper sheet inside the window; the window already carries the drawing's example label. */
 function CertificateSheet() {
   return (
-    <div className="rounded-sm border border-rule bg-ground px-4 pb-4 pt-3.5">
-      <p className="border-b-2 border-ink pb-2.5 text-drawn-title">{chatAndDocumentTexts.sheetTitle}</p>
+    <DrawnPaperSheet title={chatAndDocumentTexts.sheetTitle} variant="inset" exampleLabel={false}>
       <div className="mt-3.5 flex flex-col gap-2.5">
         {sheetLines.map((line, index) => (
           <span
@@ -98,7 +95,7 @@ function CertificateSheet() {
           />
         ))}
       </div>
-    </div>
+    </DrawnPaperSheet>
   );
 }
 
