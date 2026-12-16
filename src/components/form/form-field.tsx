@@ -71,7 +71,7 @@ export function FormField({ id, label, help = [], counter, error, required = fal
         </FieldHelp>
       ))}
       {showCounter ? (
-        <p id={ids.counter} className="mt-2 text-small text-muted tabular-nums" aria-live="polite">
+        <p id={ids.counter} className="mt-2 text-small text-muted tabular-nums">
           {counter}
         </p>
       ) : null}
