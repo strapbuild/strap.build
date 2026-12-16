@@ -102,12 +102,12 @@ function ShippingLaneColumn({ lane }: { lane: ShippingLane }) {
 export function ShippingBoardWindow() {
   return (
     <DrawnFrame label={shippingBoardTexts.ariaLabel} className="h-full">
-      <DrawnWindow title={shippingBoardTexts.windowTitle} layout="phone" className="h-full">
+      <DrawnWindow title={shippingBoardTexts.windowTitle} layout="phone">
         <div className="flex items-center justify-between gap-3 px-3 py-2.5">
           <p className="whitespace-nowrap font-semibold">{shippingBoardTexts.boardTitle}</p>
           <DrawnButton label={shippingBoardTexts.printButton} tone="outline" size="small" />
         </div>
-        <div className="grid min-h-75 grid-cols-3 gap-1.5 border-t border-rule-soft bg-ground-pale px-2.5 pt-2.5">
+        <div className="grid h-48 grid-cols-3 gap-1.5 border-t border-rule-soft bg-ground-pale px-2.5 pt-2.5">
           {shippingLanes.map((lane) => (
             <ShippingLaneColumn key={lane.title} lane={lane} />
           ))}
