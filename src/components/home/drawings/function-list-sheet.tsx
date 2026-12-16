@@ -48,7 +48,7 @@ function FunctionListItem({ row }: { row: FunctionListRow }) {
 export function FunctionListSheet() {
   return (
     <DrawnFrame label={ariaLabel}>
-      <DrawnPaperSheet title={title} subtitle={subtitle}>
+      <DrawnPaperSheet title={title} subtitle={subtitle} fillCell>
         <ul>
           {rows.map((row) => (
             <FunctionListItem key={row.text} row={row} />

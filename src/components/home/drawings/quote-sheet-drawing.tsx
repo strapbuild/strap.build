@@ -37,8 +37,7 @@ function AmountBar({ width }: { width: string }) {
 export function QuoteSheetDrawing({ className }: { className?: string }) {
   return (
     <DrawnFrame label={quoteSheetLabel} className={className}>
-      {/* The sheet fills its grid cell; the cap of a sheet standing alone is lifted from the first width where it could bind. */}
-      <DrawnPaperSheet title={quoteSheetTitle} subtitle={quoteSheetSubtitle} className="sm:max-w-none">
+      <DrawnPaperSheet title={quoteSheetTitle} subtitle={quoteSheetSubtitle} fillCell>
         <table className="mt-1 w-full table-fixed border-collapse">
           <thead>
             <tr className="border-b border-rule-soft">
