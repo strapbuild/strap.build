@@ -66,6 +66,11 @@ function normaliseMultiLine(value: string): string {
   return value.replace(/\r\n?/g, '\n').trim();
 }
 
+/** True when the message, read the way a send reads it, is longer than the limit; the form shows this error while typing. */
+export function isInquiryMessageOverLimit(message: string): boolean {
+  return countInquiryCharacters(normaliseMultiLine(message)) > INQUIRY_MESSAGE_MAX_CHARACTERS;
+}
+
 function contactKindOf(contact: string): InquiryContactKind {
   if (contact === '') return 'none';
   return contact.includes('@') ? 'email' : 'phone';

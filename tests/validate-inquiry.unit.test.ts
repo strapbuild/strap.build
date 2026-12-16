@@ -4,6 +4,7 @@ import {
   countInquiryCharacters,
   type InquiryFieldsInput,
   type InquiryOriginCode,
+  isInquiryMessageOverLimit,
   isInquiryOriginCode,
   validateInquiry,
   type ValidateInquiryResult,
@@ -143,6 +144,15 @@ describe('countInquiryCharacters', () => {
 
   it('counts spaces and line breaks', () => {
     expect(countInquiryCharacters('a b\nc')).toBe(5);
+  });
+});
+
+describe('isInquiryMessageOverLimit', () => {
+  it('is false at 2,000 characters and true at 2,001, counted the way a send counts them', () => {
+    expect(isInquiryMessageOverLimit('가'.repeat(2000))).toBe(false);
+    expect(isInquiryMessageOverLimit('가'.repeat(2001))).toBe(true);
+    expect(isInquiryMessageOverLimit(` ${'가'.repeat(2000)}\n`)).toBe(false);
+    expect(validateWith({ message: ` ${'가'.repeat(2000)}\n` }).ok).toBe(true);
   });
 });
 
