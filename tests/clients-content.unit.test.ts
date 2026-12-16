@@ -77,6 +77,19 @@ describe('clients content', () => {
       });
   });
 
+  it('sizes each SVG root to its viewBox and stretches it to fill the box, so WebKit draws it full width', () => {
+    logoEntries
+      .filter(({ logo }) => logo.src.endsWith('.svg'))
+      .forEach(({ logo }) => {
+        const text: string = readFileSync(join(publicDir, logo.src), 'utf8');
+        const root: string = /<svg\b[^>]*>/.exec(text)?.[0] ?? '';
+        const viewBox: FileSize = svgViewBoxSize(text);
+        expect(Number(/\swidth="([^"]+)"/.exec(root)?.[1])).toBe(viewBox.width);
+        expect(Number(/\sheight="([^"]+)"/.exec(root)?.[1])).toBe(viewBox.height);
+        expect(root).toContain('preserveAspectRatio="none"');
+      });
+  });
+
   it('keeps each height step within the allowed range', () => {
     logoEntries.forEach(({ logo }) => expect([8, 9, 10, 11]).toContain(logo.maxHeightStep));
   });
